@@ -14,6 +14,11 @@ previous_remainder equ 590c08h
 weight_numerator equ 590c0ch
 skip_interpolation equ 590c10h
 display_rate equ 590c14h
+; History tables live past the rate variables so no slot can overwrite them.
+sprite_cache equ 591000h
+sprite_slot_mask equ 4095
+camera_cache equ 15b1000h
+twirl_cache equ 15b2000h
 poses_va equ 0fb6000h
 get_module_handle_w equ 0d34094h
 get_proc_address equ 0d340b0h
@@ -131,7 +136,7 @@ mov ecx,eax
 shr ecx,4
 and ecx,63
 shl ecx,6
-lea edx,[ebx+ecx+590000h]
+lea edx,[ebx+ecx+camera_cache]
 movups xmm0,[esi+0eb0h]
 mov ecx,[ebx+4]
 cmp [edx],ecx
@@ -487,9 +492,9 @@ shr edx,4
 mov ecx,edx
 shr ecx,8
 xor edx,ecx
-and edx,255
+and edx,sprite_slot_mask
 imul edx,4128
-lea edx,[ebx+edx+42000h]
+lea edx,[ebx+edx+sprite_cache]
 push eax
 mov eax,[ebx+pass_count]
 cmp [ebx],eax
@@ -698,7 +703,7 @@ dd 058585858h
 twirl_sprite:
 cmp dword ptr [ebx+skip_interpolation],0
 jne vertex_exit
-lea edx,[ebx+590000h]
+lea edx,[ebx+twirl_cache]
 mov eax,[ebx+4]
 push eax
 mov eax,[ebx+pass_count]

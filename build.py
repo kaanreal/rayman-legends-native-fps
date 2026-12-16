@@ -71,7 +71,7 @@ def section(off,name,vsize,rva,sz,ptr,flags):
  struct.pack_into('<8sIIIIIIHHI',b,off,name,vsize,rva,sz,ptr,0,0,0,0,flags)
 section(sec,b'.motion',len(code),r,disk,raw,0x60000020)
 assert len(code) <= 4096
-vsize=0x591000
+vsize=0x15b3000
 section(sec+40,b'.poses',vsize,r+4096,0,0,0xc0000080)
 struct.pack_into('<H',b,p.FILE_HEADER.get_field_absolute_offset('NumberOfSections'),7)
 struct.pack_into('<I',b,p.OPTIONAL_HEADER.get_field_absolute_offset('SizeOfImage'),r+4096+align(vsize,4096))
